@@ -2,7 +2,7 @@ This chess library uses Bitboard structure for best performance and usability.
 
 ## Layout
 
-The layout of the bitboard structure is as follows
+The layout of the Bitboard structure is as follows
 
 |  A |  B |  C |  D |  E |  F |  G |  H |
 | -- | -- | -- | -- | -- | -- | -- | -- |
@@ -14,4 +14,42 @@ The layout of the bitboard structure is as follows
 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 |
 | 08 | 09 | 10 | 11 | 12 | 13 | 14 | 15 |
 | 00 | 01 | 02 | 03 | 04 | 05 | 06 | 07 |
+
+
+## Iterate Bitboard
+
+To iterate a bitboard to retrieve the squares within, use one of two ways.
+Both have their strength and weakness.
+
+### IEnumerable
+
+The Bitboard struct implements the `IEnumerable<Square>` interface, which allows it to be used through LINQ.
+
+This method has the simplicity and the ability to make more complex expression on the fly, but has some overhead.
+
+Example
+
+```c#
+        var bb = SomeMethod();
+
+        foreach (var sq in bb)
+        {
+            // do something with sq
+        }
+```
+
+### While loop with bit reset
+
+The fastest and more verbose way in the library to iterate a Bitboard, it gives less freedom with expressions, but gets the job done.
+
+```c#
+        var bb = SomeMethod();
+
+        while (bb)
+        {
+            var sq = bb.Lsb();
+            // do something with sq
+            BitBoards.ResetLsb(ref bb);
+        }
+```
 
