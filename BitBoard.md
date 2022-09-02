@@ -1,3 +1,5 @@
+**wip**
+
 This chess library uses Bitboard structure for best performance and usability.
 
 ## Layout
@@ -52,4 +54,29 @@ The fastest and more verbose way in the library to iterate a Bitboard, it gives 
             BitBoards.ResetLsb(ref bb);
         }
 ```
+
+It is also possible to use PopLsb()
+
+```c#
+        var bb = SomeMethod();
+
+        while (bb)
+        {
+            var sq = BitBoards.PopLsb(ref bb);
+            // do something with sq
+        }
+```
+
+## Constants
+
+The following are available as constants in BitBoards
+
+* WhiteArea - The half of the board for white pieces
+* BlackArea - The half of the board for black pieces
+* LightSquares - The light squares of the board
+* DarkSquares - The dark squares of the board
+
+
+
+
 
